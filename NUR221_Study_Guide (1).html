@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUR 221 — Exam 1 Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent: #38bdf8;
+    --accent2: #f472b6;
+    --accent3: #34d399;
+    --accent4: #fb923c;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --danger: #f87171;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0a0e1a 0%, #0f1f3d 50%, #0a1628 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(56,189,248,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  header .pill {
+    display: inline-block;
+    background: rgba(56,189,248,0.12);
+    border: 1px solid rgba(56,189,248,0.3);
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+  header h1 span { color: var(--accent); }
+  header p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+  .stat .label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+  /* NAV TABS */
+  .tab-nav {
+    display: flex;
+    gap: 0.25rem;
+    padding: 1rem 1.5rem 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .tab-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.65rem 1.1rem;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+  .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(56,189,248,0.06); }
+
+  /* MAIN */
+  main { max-width: 1000px; margin: 0 auto; padding: 2rem 1.5rem; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* SECTION CARDS */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-title .icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .card h3 .badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+  .badge-blue { background: rgba(56,189,248,0.15); color: var(--accent); }
+  .badge-pink { background: rgba(244,114,182,0.15); color: var(--accent2); }
+  .badge-green { background: rgba(52,211,153,0.15); color: var(--accent3); }
+  .badge-orange { background: rgba(251,146,60,0.15); color: var(--accent4); }
+  .badge-red { background: rgba(248,113,113,0.15); color: var(--danger); }
+
+  .detail-list { list-style: none; }
+  .detail-list li {
+    font-size: 0.82rem;
+    color: #94a3b8;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .detail-list li:last-child { border-bottom: none; }
+  .detail-list li::before { content: '›'; color: var(--accent); flex-shrink: 0; margin-top: 0.05rem; }
+  .detail-list.pink li::before { color: var(--accent2); }
+  .detail-list.green li::before { color: var(--accent3); }
+  .detail-list.orange li::before { color: var(--accent4); }
+  .detail-list.red li::before { color: var(--danger); }
+
+  /* FULL WIDTH CARD */
+  .full-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .full-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+
+  /* TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  th {
+    background: var(--surface2);
+    color: var(--accent);
+    font-weight: 600;
+    text-align: left;
+    padding: 0.65rem 0.75rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    color: #94a3b8;
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  td strong { color: var(--text); }
+
+  /* ALERT BOXES */
+  .alert {
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1rem;
+    font-size: 0.84rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  .alert-red { background: rgba(248,113,113,0.08); border: 1px solid rgba(248,113,113,0.25); color: #fca5a5; }
+  .alert-blue { background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.25); color: #7dd3fc; }
+  .alert-green { background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.25); color: #6ee7b7; }
+  .alert-orange { background: rgba(251,146,60,0.08); border: 1px solid rgba(251,146,60,0.25); color: #fdba74; }
+  .alert-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+  /* QUIZ SECTION */
+  .quiz-area { margin-top: 0.5rem; }
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    transition: border-color 0.3s;
+  }
+  .quiz-card.correct { border-color: var(--accent3); background: rgba(52,211,153,0.05); }
+  .quiz-card.incorrect { border-color: var(--danger); background: rgba(248,113,113,0.05); }
+  .quiz-q {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+  .quiz-q .qnum {
+    font-family: 'DM Mono', monospace;
+    color: var(--accent);
+    font-size: 0.75rem;
+    margin-right: 0.5rem;
+  }
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  @media (max-width: 500px) { .quiz-options { grid-template-columns: 1fr; } }
+  .quiz-opt {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.65rem 0.85rem;
+    cursor: pointer;
+    font-size: 0.82rem;
+    color: #94a3b8;
+    transition: all 0.2s;
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--accent); color: var(--text); }
+  .quiz-opt.correct-ans { border-color: var(--accent3); background: rgba(52,211,153,0.12); color: var(--accent3); }
+  .quiz-opt.wrong-ans { border-color: var(--danger); background: rgba(248,113,113,0.12); color: var(--danger); }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-feedback {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+    min-height: 1.2em;
+    font-style: italic;
+  }
+  .quiz-feedback.show-correct { color: var(--accent3); }
+  .quiz-feedback.show-wrong { color: var(--danger); }
+  #quiz-score {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  #quiz-score strong { color: var(--accent); font-size: 1.1rem; }
+  .btn-reset {
+    background: rgba(56,189,248,0.1);
+    border: 1px solid rgba(56,189,248,0.3);
+    color: var(--accent);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: all 0.2s;
+  }
+  .btn-reset:hover { background: rgba(56,189,248,0.2); }
+
+  /* ISOLATION TABLE HIGHLIGHT */
+  .iso-contact { background: rgba(251,146,60,0.07); }
+  .iso-droplet { background: rgba(56,189,248,0.07); }
+  .iso-airborne { background: rgba(244,114,182,0.07); }
+  .iso-standard { background: rgba(52,211,153,0.07); }
+
+  /* DRUG ACCORDION */
+  .drug-accordion {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+  .drug-header {
+    background: var(--surface);
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s;
+    user-select: none;
+  }
+  .drug-header:hover { background: var(--surface2); }
+  .drug-header h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .drug-arrow { color: var(--muted); transition: transform 0.3s; font-size: 0.9rem; }
+  .drug-body {
+    display: none;
+    padding: 1.25rem;
+    background: var(--surface2);
+    border-top: 1px solid var(--border);
+  }
+  .drug-body.open { display: block; animation: fadeIn 0.2s ease; }
+  .drug-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .drug-col h4 {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .drug-col.moa h4 { color: var(--accent); }
+  .drug-col.side h4 { color: var(--accent4); }
+  .drug-col.adverse h4 { color: var(--danger); }
+  .drug-col.teaching h4 { color: var(--accent3); }
+  .drug-col.antidote h4 { color: var(--accent2); }
+  .drug-col ul { list-style: none; }
+  .drug-col ul li {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    padding: 0.2rem 0;
+    display: flex; gap: 0.4rem; align-items: flex-start;
+  }
+  .drug-col ul li::before { content: '·'; flex-shrink: 0; color: var(--muted); }
+
+  /* MNEMONIC */
+  .mnemonic {
+    background: linear-gradient(135deg, rgba(56,189,248,0.08), rgba(244,114,182,0.08));
+    border: 1px solid rgba(56,189,248,0.2);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.84rem;
+  }
+  .mnemonic .label { color: var(--accent); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+  .mnemonic .content { color: var(--text); line-height: 1.8; }
+  .mnemonic .content span { color: var(--accent2); font-weight: 500; }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="pill">NUR 221 · Spring 2026 · Exam 1</div>
+  <h1>Interactive <span>Study Guide</span></h1>
+  <p>Clinical Manifestations · Interventions · Pharmacology · 30 Questions</p>
+  <div class="stats">
+    <div class="stat"><span class="num">15</span><span class="label">Clinical Topics</span></div>
+    <div class="stat"><span class="num">10</span><span class="label">Drug Classes</span></div>
+    <div class="stat"><span class="num">20</span><span class="label">Practice Qs</span></div>
+    <div class="stat"><span class="num">1</span><span class="label">Exam</span></div>
+  </div>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('clinical')">🩺 Clinical Topics</button>
+  <button class="tab-btn" onclick="showTab('iso')">🦠 Isolation & PPE</button>
+  <button class="tab-btn" onclick="showTab('drugs')">💊 Pharmacology</button>
+  <button class="tab-btn" onclick="showTab('quiz')">✏️ Practice Quiz</button>
+</nav>
+
+<main>
+
+<!-- ===== CLINICAL TOPICS ===== -->
+<div id="tab-clinical" class="tab-panel active">
+  <div class="section-title">
+    <div class="icon" style="background:rgba(56,189,248,0.15)">🔬</div>
+    Clinical Topics
+  </div>
+
+  <!-- LUPUS -->
+  <div class="full-card">
+    <h3>🔴 Systemic Lupus Erythematosus (SLE) <span class="badge badge-red">Autoimmune</span></h3>
+    <div class="topic-grid">
+      <div>
+        <ul class="detail-list red">
+          <li><strong>Manifestations:</strong> butterfly/malar rash, photosensitivity, joint pain, oral ulcers, serositis, renal involvement, fatigue, fever</li>
+          <li><strong>Dx:</strong> ANA (positive), anti-dsDNA, anti-Smith Ab; urinalysis (proteinuria), CBC (anemia, leukopenia)</li>
+          <li><strong>Classic sign:</strong> Butterfly rash across nose/cheeks</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="detail-list red">
+          <li><strong>Interventions:</strong> Sunscreen/sun avoidance, rest, avoid triggers, immunosuppressants, corticosteroids</li>
+          <li><strong>Eval:</strong> Flare frequency, renal function (BUN/Cr), BP, signs of infection</li>
+          <li><strong>Meds:</strong> Hydroxychloroquine, NSAIDs, methotrexate, prednisone</li>
+        </ul>
+      </div>
+    </div>
+    <div class="alert alert-red"><span class="alert-icon">⚠️</span>Monitor for lupus nephritis — proteinuria and hematuria indicate renal involvement. Teach patient: NO live vaccines on immunosuppressants.</div>
+  </div>
+
+  <!-- OSTEOPOROSIS -->
+  <div class="full-card">
+    <h3>🦴 Osteoporosis <span class="badge badge-orange">Musculoskeletal</span></h3>
+    <div class="topic-grid">
+      <div>
+        <ul class="detail-list orange">
+          <li><strong>Manifestations:</strong> Loss of height, kyphosis ("dowager's hump"), back pain, fractures after minimal trauma (hip, wrist, vertebra)</li>
+          <li><strong>Dx:</strong> DEXA scan (gold standard); T-score ≤ −2.5 = osteoporosis; −1 to −2.5 = osteopenia</li>
+          <li><strong>Risk factors:</strong> Female, post-menopausal, smoking, low Ca/Vit D, sedentary, steroid use</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="detail-list orange">
+          <li><strong>Interventions:</strong> Weight-bearing exercise, calcium + Vit D supplementation, fall prevention, bisphosphonates</li>
+          <li><strong>Patient Teaching:</strong> Take bisphosphonates (alendronate) on empty stomach, sit upright 30 min after, report jaw pain (osteonecrosis)</li>
+          <li><strong>Eval:</strong> DEXA scores, fall incidents, height measurements</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- WOUNDS & DRESSINGS -->
+  <div class="full-card">
+    <h3>🩹 Wounds, Dressings & Debridement <span class="badge badge-pink">Integumentary</span></h3>
+    <table>
+      <tr><th>Dressing Type</th><th>Use When</th><th>Key Notes</th></tr>
+      <tr><td><strong>Hydrocolloid</strong></td><td>Partial thickness, low exudate</td><td>Promotes moist healing, OTC, do NOT use infected wounds</td></tr>
+      <tr><td><strong>Hydrogel</strong></td><td>Dry or necrotic wounds</td><td>Adds moisture; good for eschar</td></tr>
+      <tr><td><strong>Alginate</strong></td><td>High exudate wounds, packing</td><td>Derived from seaweed; absorbs moisture</td></tr>
+      <tr><td><strong>Foam</strong></td><td>Moderate–high exudate</td><td>Good for pressure injuries; non-adherent</td></tr>
+      <tr><td><strong>Transparent film</strong></td><td>Stage 1 pressure ulcers, IV sites</td><td>Waterproof; allows visualization; no exudate</td></tr>
+      <tr><td><strong>Wet-to-dry</strong></td><td>Mechanical debridement</td><td>Gauze placed moist, removed dry — pulls necrotic tissue</td></tr>
+    </table>
+    <div class="alert alert-blue" style="margin-top:1rem"><span class="alert-icon">💡</span><div><strong>Mechanical debridement:</strong> wet-to-dry dressings, whirlpool, pulsatile lavage, wound irrigation. Always assess wound: color (red=healthy, yellow=infected/slough, black=necrotic), drainage, odor, edges.</div></div>
+  </div>
+
+  <!-- DIALYSIS -->
+  <div class="full-card">
+    <h3>💧 Peritoneal Dialysis vs Hemodialysis <span class="badge badge-blue">Renal</span></h3>
+    <table>
+      <tr><th>Feature</th><th>Peritoneal Dialysis (PD)</th><th>Hemodialysis (HD)</th></tr>
+      <tr><td>Mechanism</td><td>Dialysate infused into peritoneum; uses peritoneum as membrane</td><td>Blood removed, filtered via machine, returned</td></tr>
+      <tr><td>Access</td><td>Peritoneal catheter (Tenckhoff)</td><td>AV fistula/graft or central venous catheter</td></tr>
+      <tr><td>Frequency</td><td>Daily (continuous or cycler)</td><td>3x/week ~4 hours each</td></tr>
+      <tr><td>Setting</td><td>Home-based</td><td>Dialysis center or hospital</td></tr>
+      <tr><td>Complications</td><td><strong>Peritonitis</strong> (cloudy effluent, abdominal pain, fever); catheter exit-site infection</td><td>Hypotension, muscle cramps, disequilibrium syndrome, AV fistula clotting/infection</td></tr>
+      <tr><td>Nursing Priority</td><td>Check effluent clarity; strict sterile technique; check inflow/outflow, weight</td><td>Assess AV fistula (bruit/thrill); NO BP/IV in fistula arm; watch for hypotension</td></tr>
+    </table>
+    <div class="alert alert-red" style="margin-top:1rem"><span class="alert-icon">🚨</span>PD: Cloudy effluent = peritonitis. Send specimen, notify provider, start antibiotics. HD: Disequilibrium syndrome = N/V, headache, seizure — slow dialysis rate.</div>
+  </div>
+
+  <!-- ROM -->
+  <div class="full-card">
+    <h3>🏃 Active vs Passive Range of Motion <span class="badge badge-green">Mobility</span></h3>
+    <div class="topic-grid">
+      <div>
+        <ul class="detail-list green">
+          <li><strong>Active ROM:</strong> Patient moves independently — maintains strength & endurance</li>
+          <li><strong>Active-Assistive ROM:</strong> Patient initiates, nurse helps complete</li>
+          <li><strong>Passive ROM:</strong> Nurse moves patient's limb — prevents contractures, does NOT build muscle</li>
+          <li>Perform ROM at least 2x/day in immobile patients</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="detail-list green">
+          <li>Move joints smoothly through full range; stop if patient reports pain</li>
+          <li>Support joints proximally and distally</li>
+          <li><strong>Mobility Devices:</strong> Cane (injured side opposite), walker (4-point), crutches, transfer belt</li>
+          <li>Cane: good hand bears weight; weak side moves with cane</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TPN -->
+  <div class="full-card">
+    <h3>🧪 TPN — Total Parenteral Nutrition <span class="badge badge-blue">Nutrition</span></h3>
+    <div class="topic-grid">
+      <div>
+        <ul class="detail-list">
+          <li>Delivered via <strong>central line</strong> (PICC, subclavian, IJ) due to high osmolarity</li>
+          <li>Contains: dextrose, amino acids, lipids, electrolytes, vitamins, trace elements</li>
+          <li>Indication: GI dysfunction, severe malnutrition, nothing by mouth >7 days</li>
+          <li>Check blood glucose q6h (hyperglycemia common)</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="detail-list">
+          <li><strong>Never</strong> abruptly stop TPN — causes hypoglycemia; taper or give D10W</li>
+          <li>Change tubing q24h; bag and tubing as unit</li>
+          <li>Complications: infection, hyperglycemia, refeeding syndrome, electrolyte imbalance</li>
+          <li>Weigh patient daily; I&O monitoring</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERIPHERAL NEUROPATHY & SLEEP -->
+  <div class="topic-grid">
+    <div class="card">
+      <h3>⚡ Peripheral Neuropathy <span class="badge badge-pink">Neuro</span></h3>
+      <ul class="detail-list pink">
+        <li>Manifestations: burning, tingling, numbness, ↓ reflexes, foot ulcers</li>
+        <li>Causes: DM (most common), alcoholism, chemotherapy, HIV</li>
+        <li>Dx: nerve conduction studies, EMG</li>
+        <li>Interventions: foot care, protective footwear, no heating pads</li>
+        <li>Meds: gabapentin, pregabalin, duloxetine, TCAs</li>
+        <li>Eval: pain scale, foot integrity, safety</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>😴 Sleep Disorders <span class="badge badge-blue">Neuro</span></h3>
+      <ul class="detail-list">
+        <li><strong>Sleep apnea:</strong> snoring, apnea episodes, daytime sleepiness, morning headache, ↑BMI</li>
+        <li>Dx: polysomnography (sleep study), AHI score</li>
+        <li>Treatment: CPAP/BiPAP, weight loss, positional therapy, avoid sedatives/alcohol</li>
+        <li>Complications: HTN, cardiac arrhythmias, cor pulmonale</li>
+        <li><strong>Sleep disturbances:</strong> sleep hygiene, no screens/caffeine, regular schedule, CBT-I</li>
+        <li>Eval: Epworth sleepiness scale, daytime function</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🏠 Home Safety <span class="badge badge-green">Safety</span></h3>
+      <ul class="detail-list green">
+        <li>Fall prevention: remove rugs, good lighting, grab bars, non-slip mats</li>
+        <li>Medication storage: locked, out of reach of children</li>
+        <li>Smoke/CO detectors; emergency plan</li>
+        <li>Assess: vision, hearing, mobility, cognition, medication side effects</li>
+        <li>Refer: occupational therapy for home assessment</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- NURSE PRACTICE ACT -->
+  <div class="full-card">
+    <h3>⚖️ Nurse Practice Act <span class="badge badge-blue">Legal</span></h3>
+    <div class="topic-grid">
+      <div>
+        <ul class="detail-list">
+          <li>State law governing nursing practice — defines scope of practice</li>
+          <li>Establishes Board of Nursing (BON) — issues & revokes licenses</li>
+          <li>Defines RN, LPN, APRN scopes separately</li>
+          <li>Mandatory reporting: abuse, communicable diseases, impaired colleagues</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="detail-list">
+          <li><strong>Standards of Care:</strong> what a reasonable, prudent nurse would do</li>
+          <li>Negligence vs Malpractice: negligence = failure of duty; malpractice = professional negligence</li>
+          <li>Delegation: 5 rights — task, circumstance, person, direction, supervision</li>
+          <li>Cannot delegate assessment, teaching, evaluation, care plans to UAP</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== ISOLATION & PPE ===== -->
+<div id="tab-iso" class="tab-panel">
+  <div class="section-title">
+    <div class="icon" style="background:rgba(244,114,182,0.15)">🦠</div>
+    Isolation Precautions & PPE
+  </div>
+
+  <div class="mnemonic">
+    <div class="label">Memory Tool — Isolation Types</div>
+    <div class="content">
+      <span>A</span>irborne = <span>A</span>IRES (Anthrax, varicella, TB, measles) — N95 + negative pressure room<br>
+      <span>D</span>roplet = <span>D</span>on surgical mask (flu, mumps, pertussis, meningitis, RSV, strep, COVID)<br>
+      <span>C</span>ontact = <span>C</span>oat + gloves (MRSA, VRE, C. diff, scabies, wound infections)<br>
+      <span>S</span>tandard = <span>S</span>mart baseline for everyone (hand hygiene, gloves, mask if splashing)
+    </div>
+  </div>
+
+  <div class="full-card">
+    <h3>🔵 Isolation Precautions Quick Reference</h3>
+    <table>
+      <tr><th>Type</th><th>PPE Required</th><th>Room</th><th>Diseases</th></tr>
+      <tr class="iso-standard">
+        <td><strong>Standard</strong></td>
+        <td>Gloves, mask/eye protection if splash risk, gown if soiling</td>
+        <td>Any</td>
+        <td>ALL patients — baseline precautions</td>
+      </tr>
+      <tr class="iso-airborne">
+        <td><strong>Airborne</strong></td>
+        <td>N95 respirator (fit-tested), gown, gloves</td>
+        <td>Negative pressure, door CLOSED</td>
+        <td>TB, Measles, Varicella (chickenpox), Herpes Zoster (disseminated), Smallpox, COVID (aerosol procedures)</td>
+      </tr>
+      <tr class="iso-droplet">
+        <td><strong>Droplet</strong></td>
+        <td>Surgical mask, gown, gloves</td>
+        <td>Private preferred; door may be open</td>
+        <td>Influenza, Pertussis, Mumps, Rubella, RSV, Meningococcal meningitis, Strep pharyngitis, Scarlet fever, Diphtheria</td>
+      </tr>
+      <tr class="iso-contact">
+        <td><strong>Contact</strong></td>
+        <td>Gown + gloves (always), mask if needed</td>
+        <td>Private preferred</td>
+        <td>MRSA, VRE, C. difficile, Scabies, Impetigo, RSV (also droplet), Wound infections, Shingles (localized)</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="alert alert-orange"><span class="alert-icon">🧴</span><strong>C. diff special note:</strong> Alcohol-based hand sanitizer does NOT kill C. diff spores — use soap and water ONLY. Bleach-based disinfectants for environmental cleaning.</div>
+  <div class="alert alert-red"><span class="alert-icon">⚠️</span><strong>N95 vs Surgical Mask:</strong> N95 filters ≥95% of airborne particles; surgical mask does NOT protect from airborne — only droplets. N95 requires annual fit testing.</div>
+
+  <div class="full-card" style="margin-top:1.5rem">
+    <h3>🧤 PPE Donning & Doffing Order</h3>
+    <div class="topic-grid">
+      <div>
+        <ul class="detail-list">
+          <li><strong>DONNING (putting on):</strong></li>
+          <li>1. Hand hygiene</li>
+          <li>2. Gown</li>
+          <li>3. Mask/respirator</li>
+          <li>4. Eye protection (goggles/face shield)</li>
+          <li>5. Gloves</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="detail-list red">
+          <li><strong>DOFFING (removing) — most contaminated outside:</strong></li>
+          <li>1. Gloves (most contaminated — inside out)</li>
+          <li>2. Eye protection</li>
+          <li>3. Gown (inside out, roll away from body)</li>
+          <li>4. Mask (grab strings, not front)</li>
+          <li>5. Hand hygiene after each step</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PHARMACOLOGY ===== -->
+<div id="tab-drugs" class="tab-panel">
+  <div class="section-title">
+    <div class="icon" style="background:rgba(52,211,153,0.15)">💊</div>
+    Pharmacology — Drug Classifications
+  </div>
+
+  <!-- Antimicrobials -->
+  <div class="drug-accordion">
+    <div class="drug-header" onclick="toggleDrug(this)">
+      <h3>🦠 Antimicrobials <span class="badge badge-green">Antibiotics, Antivirals, Antifungals</span></h3>
+      <span class="drug-arrow">▼</span>
+    </div>
+    <div class="drug-body">
+      <div class="drug-grid">
+        <div class="drug-col moa"><h4>MOA</h4><ul>
+          <li>Penicillins/Cephalosporins: inhibit cell wall synthesis</li>
+          <li>Fluoroquinolones: inhibit DNA gyrase</li>
+          <li>Macrolides: inhibit protein synthesis (50S)</li>
+          <li>Aminoglycosides: inhibit protein synthesis (30S)</li>
+          <li>Antivirals (acyclovir): inhibit viral DNA polymerase</li>
+          <li>Azoles (fluconazole): inhibit ergosterol synthesis</li>
+        </ul></div>
+        <div class="drug-col side"><h4>Side Effects</h4><ul>
+          <li>GI upset (most common for all)</li>
+          <li>Penicillin: rash, allergic reaction</li>
+          <li>Fluoroquinolones: tendon rupture risk, photosensitivity</li>
+          <li>Aminoglycosides: nephrotoxicity, ototoxicity</li>
+          <li>Azoles: hepatotoxicity</li>
+        </ul></div>
+        <div class="drug-col adverse"><h4>Adverse Effects</h4><ul>
+          <li>Anaphylaxis (penicillins)</li>
+          <li>C. diff colitis with broad-spectrum antibiotics</li>
+          <li>Renal failure (aminoglycosides)</li>
+          <li>QT prolongation (macrolides, fluoroquinolones)</li>
+        </ul></div>
+        <div class="drug-col teaching"><h4>Patient Teaching</h4><ul>
+          <li>Complete full course even if feeling better</li>
+          <li>Take with food if GI upset</li>
+          <li>Report rash, diarrhea, difficulty breathing</li>
+          <li>Fluoroquinolones: avoid dairy/antacids (impair absorption)</li>
+          <li>Avoid sunlight with fluoroquinolones</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NSAIDs -->
+  <div class="drug-accordion">
+    <div class="drug-header" onclick="toggleDrug(this)">
+      <h3>🔥 NSAIDs <span class="badge badge-orange">Ibuprofen, Naproxen, Ketorolac</span></h3>
+      <span class="drug-arrow">▼</span>
+    </div>
+    <div class="drug-body">
+      <div class="drug-grid">
+        <div class="drug-col moa"><h4>MOA</h4><ul>
+          <li>Inhibit COX-1 and COX-2 enzymes</li>
+          <li>Reduce prostaglandin synthesis → ↓ pain, fever, inflammation</li>
+        </ul></div>
+        <div class="drug-col side"><h4>Side Effects</h4><ul>
+          <li>GI irritation, ulcers, bleeding</li>
+          <li>Renal impairment</li>
+          <li>Fluid retention, edema</li>
+          <li>Increased BP</li>
+        </ul></div>
+        <div class="drug-col adverse"><h4>Adverse Effects</h4><ul>
+          <li>GI hemorrhage</li>
+          <li>Acute renal failure</li>
+          <li>MI/stroke risk (long-term)</li>
+          <li>Salicylate toxicity (aspirin)</li>
+        </ul></div>
+        <div class="drug-col teaching"><h4>Patient Teaching</h4><ul>
+          <li>Take with food or milk</li>
+          <li>Avoid in renal disease, peptic ulcer, late pregnancy</li>
+          <li>Avoid alcohol (↑ GI bleed risk)</li>
+          <li>Report black/tarry stools, dark urine</li>
+          <li>Avoid if on anticoagulants without MD guidance</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Opioids -->
+  <div class="drug-accordion">
+    <div class="drug-header" onclick="toggleDrug(this)">
+      <h3>😴 Opioids <span class="badge badge-red">Morphine, Oxycodone, Hydromorphone, Fentanyl</span></h3>
+      <span class="drug-arrow">▼</span>
+    </div>
+    <div class="drug-body">
+      <div class="drug-grid">
+        <div class="drug-col moa"><h4>MOA</h4><ul>
+          <li>Bind mu, kappa, delta opioid receptors</li>
+          <li>Inhibit pain signal transmission in CNS</li>
+          <li>Mimic endogenous endorphins</li>
+        </ul></div>
+        <div class="drug-col side"><h4>Side Effects</h4><ul>
+          <li>Constipation (always give stool softener)</li>
+          <li>Nausea/vomiting</li>
+          <li>Sedation, dizziness</li>
+          <li>Urinary retention</li>
+          <li>Pruritus (itching)</li>
+        </ul></div>
+        <div class="drug-col adverse"><h4>Adverse/Toxicity</h4><ul>
+          <li>Respiratory depression (most dangerous)</li>
+          <li>Opioid overdose: pinpoint pupils, unconscious, RR &lt;12</li>
+          <li>Dependence, addiction</li>
+          <li>Serotonin syndrome (with other serotonergic drugs)</li>
+        </ul></div>
+        <div class="drug-col teaching"><h4>Teaching</h4><ul>
+          <li>Do not drive/operate machinery</li>
+          <li>Rise slowly (orthostatic hypotension)</li>
+          <li>Avoid alcohol, CNS depressants</li>
+          <li>High-fiber diet + fluid for constipation</li>
+          <li>Store safely, lock away</li>
+        </ul></div>
+        <div class="drug-col antidote"><h4>Antidote</h4><ul>
+          <li><strong>Naloxone (Narcan)</strong></li>
+          <li>IV/IM/IN; short-acting — may need repeat doses</li>
+          <li>Monitor for re-sedation</li>
+          <li>Precipitates withdrawal in dependent patients</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GABAergics -->
+  <div class="drug-accordion">
+    <div class="drug-header" onclick="toggleDrug(this)">
+      <h3>🧠 GABA-ergic Drugs <span class="badge badge-blue">Benzodiazepines, Gabapentin, Barbiturates</span></h3>
+      <span class="drug-arrow">▼</span>
+    </div>
+    <div class="drug-body">
+      <div class="drug-grid">
+        <div class="drug-col moa"><h4>MOA</h4><ul>
+          <li>Enhance GABA (inhibitory neurotransmitter) activity</li>
+          <li>Benzos: enhance Cl⁻ channel opening frequency</li>
+          <li>Barbiturates: prolong Cl⁻ channel opening duration</li>
+          <li>Gabapentin: modulates voltage-gated Ca²⁺ channels</li>
+        </ul></div>
+        <div class="drug-col side"><h4>Side Effects</h4><ul>
+          <li>Sedation, drowsiness</li>
+          <li>Ataxia, dizziness, falls</li>
+          <li>Cognitive impairment</li>
+          <li>Tolerance and dependence (benzos)</li>
+        </ul></div>
+        <div class="drug-col adverse"><h4>Adverse Effects</h4><ul>
+          <li>Respiratory depression (esp. with opioids)</li>
+          <li>Paradoxical agitation (elderly)</li>
+          <li>Severe withdrawal (seizures, delirium tremens)</li>
+        </ul></div>
+        <div class="drug-col teaching"><h4>Teaching</h4><ul>
+          <li>Do not stop abruptly — taper</li>
+          <li>Avoid alcohol and CNS depressants</li>
+          <li>Do not drive</li>
+          <li>Fall precautions, especially elderly</li>
+        </ul></div>
+        <div class="drug-col antidote"><h4>Antidote</h4><ul>
+          <li><strong>Flumazenil</strong> for benzodiazepine overdose</li>
+          <li>Short-acting; watch for re-sedation</li>
+          <li>No antidote for barbiturates (supportive care)</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hematologic -->
+  <div class="drug-accordion">
+    <div class="drug-header" onclick="toggleDrug(this)">
+      <h3>🩸 Hematologic Drugs <span class="badge badge-red">Anticoagulants, Antiplatelets, Thrombolytics</span></h3>
+      <span class="drug-arrow">▼</span>
+    </div>
+    <div class="drug-body">
+      <div class="drug-grid">
+        <div class="drug-col moa"><h4>MOA</h4><ul>
+          <li>Heparin: activates antithrombin III → ↓ thrombin + Xa</li>
+          <li>Warfarin: inhibits Vit K–dependent clotting factors (II, VII, IX, X)</li>
+          <li>Aspirin: irreversibly inhibits COX → ↓ TXA2 (platelet aggregation)</li>
+          <li>tPA: activates plasminogen → dissolves clots</li>
+        </ul></div>
+        <div class="drug-col side"><h4>Side Effects</h4><ul>
+          <li>Bleeding (all)</li>
+          <li>Heparin: HIT (heparin-induced thrombocytopenia)</li>
+          <li>Warfarin: drug/food interactions (Vit K foods)</li>
+          <li>Bruising</li>
+        </ul></div>
+        <div class="drug-col adverse"><h4>Adverse/Monitoring</h4><ul>
+          <li>Hemorrhage (internal, intracranial)</li>
+          <li>Heparin: monitor aPTT (goal 1.5–2.5x normal)</li>
+          <li>Warfarin: monitor PT/INR (therapeutic 2–3; mechanical valve 2.5–3.5)</li>
+          <li>HIT: ↓ platelets + clotting paradox</li>
+        </ul></div>
+        <div class="drug-col teaching"><h4>Teaching</h4><ul>
+          <li>Report unusual bleeding: black stools, blood in urine, prolonged bleeding</li>
+          <li>Use electric razor, soft toothbrush</li>
+          <li>Consistent Vit K intake on warfarin; avoid green leafy vegetable changes</li>
+          <li>Wear medical alert bracelet</li>
+          <li>Avoid NSAIDs/aspirin without MD approval</li>
+        </ul></div>
+        <div class="drug-col antidote"><h4>Antidotes</h4><ul>
+          <li>Heparin → <strong>Protamine sulfate</strong></li>
+          <li>Warfarin → <strong>Vitamin K (phytonadione)</strong>; FFP for emergent reversal</li>
+          <li>Dabigatran → <strong>Idarucizumab</strong></li>
+          <li>Factor Xa inhibitors → <strong>Andexanet alfa</strong></li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Musculoskeletal -->
+  <div class="drug-accordion">
+    <div class="drug-header" onclick="toggleDrug(this)">
+      <h3>💪 Musculoskeletal Drugs <span class="badge badge-orange">Bisphosphonates, Muscle Relaxants, Gout Meds</span></h3>
+      <span class="drug-arrow">▼</span>
+    </div>
+    <div class="drug-body">
+      <div class="drug-grid">
+        <div class="drug-col moa"><h4>MOA</h4><ul>
+          <li>Bisphosphonates: inhibit osteoclast activity → ↓ bone resorption</li>
+          <li>Cyclobenzaprine (muscle relaxant): acts on brainstem, ↓ muscle spasm</li>
+          <li>Colchicine (gout): inhibits microtubule formation → ↓ uric acid crystal inflammation</li>
+          <li>Allopurinol: inhibits xanthine oxidase → ↓ uric acid synthesis</li>
+        </ul></div>
+        <div class="drug-col side"><h4>Side Effects</h4><ul>
+          <li>Bisphosphonates: esophageal irritation, jaw pain</li>
+          <li>Muscle relaxants: drowsiness, dry mouth</li>
+          <li>Colchicine: GI upset, diarrhea</li>
+        </ul></div>
+        <div class="drug-col adverse"><h4>Adverse Effects</h4><ul>
+          <li>Osteonecrosis of jaw (bisphosphonates, long-term)</li>
+          <li>Atypical femur fractures</li>
+          <li>Colchicine: bone marrow suppression</li>
+        </ul></div>
+        <div class="drug-col teaching"><h4>Teaching</h4><ul>
+          <li>Bisphosphonates: take on empty stomach, 8oz water, sit upright 30 min</li>
+          <li>Report jaw pain, thigh/groin pain to MD</li>
+          <li>Adequate Ca + Vit D alongside bisphosphonates</li>
+          <li>Muscle relaxants: don't drive; avoid alcohol</li>
+          <li>Allopurinol: push fluids, report rash</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Laxatives / Antidiarrheals -->
+  <div class="drug-accordion">
+    <div class="drug-header" onclick="toggleDrug(this)">
+      <h3>🌿 Laxatives & Antidiarrheals <span class="badge badge-green">GI Drugs</span></h3>
+      <span class="drug-arrow">▼</span>
+    </div>
+    <div class="drug-body">
+      <table>
+        <tr><th>Type</th><th>Examples</th><th>MOA</th><th>Key Notes</th></tr>
+        <tr><td><strong>Bulk-forming</strong></td><td>Psyllium (Metamucil)</td><td>Absorbs water, forms gel → softens stool</td><td>Take with 8oz water; safest long-term</td></tr>
+        <tr><td><strong>Stimulant</strong></td><td>Senna, bisacodyl</td><td>Stimulates intestinal motility</td><td>Short-term use; cramping; not with impaction</td></tr>
+        <tr><td><strong>Osmotic</strong></td><td>Lactulose, PEG (MiraLax), Milk of Magnesia</td><td>Draws water into intestine by osmosis</td><td>Lactulose for hepatic encephalopathy</td></tr>
+        <tr><td><strong>Stool softener</strong></td><td>Docusate sodium</td><td>Surfactant; lets water into stool</td><td>Preventive; with opioids; does NOT stimulate</td></tr>
+        <tr><td><strong>Antidiarrheals</strong></td><td>Loperamide (Imodium), diphenoxylate (Lomotil)</td><td>Slow GI motility; ↓ peristalsis</td><td>Do NOT use in infectious diarrhea or C. diff</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Vitamins / Minerals -->
+  <div class="drug-accordion">
+    <div class="drug-header" onclick="toggleDrug(this)">
+      <h3>🌞 Vitamins & Minerals <span class="badge badge-blue">Key Nursing Considerations</span></h3>
+      <span class="drug-arrow">▼</span>
+    </div>
+    <div class="drug-body">
+      <table>
+        <tr><th>Vitamin/Mineral</th><th>Function</th><th>Deficiency Signs</th><th>Nursing Notes</th></tr>
+        <tr><td><strong>Vitamin D</strong></td><td>Ca absorption, bone health, immune function</td><td>Rickets (kids), osteomalacia (adults), muscle weakness</td><td>Take with fat-containing food; toxicity: hypercalcemia</td></tr>
+        <tr><td><strong>Vitamin C</strong></td><td>Collagen synthesis, antioxidant, wound healing, Fe absorption</td><td>Scurvy: bleeding gums, poor wound healing, petechiae</td><td>Enhances iron absorption; high doses → kidney stones</td></tr>
+        <tr><td><strong>Vitamin K</strong></td><td>Clotting factors II, VII, IX, X synthesis</td><td>Bleeding, prolonged PT/INR</td><td>Warfarin antidote; leafy greens. Teach consistent intake on warfarin</td></tr>
+        <tr><td><strong>Iron (Fe)</strong></td><td>Hemoglobin synthesis</td><td>Iron-deficiency anemia: fatigue, pallor, tachycardia, brittle nails</td><td>Take with Vit C; empty stomach if tolerated; black stools normal; stain teeth — use straw for liquid</td></tr>
+        <tr><td><strong>Calcium</strong></td><td>Bone/teeth, nerve/muscle function, clotting</td><td>Tetany, muscle cramps, numbness, Chvostek/Trousseau sign</td><td>Take with Vit D; calcium carbonate with food; separate from bisphosphonates and iron</td></tr>
+        <tr><td><strong>Folic Acid (B9)</strong></td><td>DNA synthesis, RBC production</td><td>Megaloblastic anemia, neural tube defects (pregnancy)</td><td>Critical pre-conception; 400–800mcg/day for childbearing women</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Ear and Eye Drops -->
+  <div class="drug-accordion">
+    <div class="drug-header" onclick="toggleDrug(this)">
+      <h3>👁️ Ear & Eye Drop Administration <span class="badge badge-pink">Patient Teaching</span></h3>
+      <span class="drug-arrow">▼</span>
+    </div>
+    <div class="drug-body">
+      <div class="drug-grid">
+        <div class="drug-col moa"><h4>Eye Drops</h4><ul>
+          <li>Wash hands before and after</li>
+          <li>Tilt head back, pull down lower lid to form conjunctival sac</li>
+          <li>Drop into sac — do NOT touch dropper to eye</li>
+          <li>Apply gentle pressure to nasolacrimal duct (inner corner) for 1–2 min to prevent systemic absorption</li>
+          <li>Wait 5 min between different eye drops</li>
+          <li>Do not share drops</li>
+        </ul></div>
+        <div class="drug-col teaching"><h4>Ear Drops</h4><ul>
+          <li>Warm drops to body temp (hold in hand 2 min) — cold drops cause vertigo/dizziness</li>
+          <li><strong>Adults:</strong> pull pinna up and back</li>
+          <li><strong>Children &lt;3 yo:</strong> pull pinna down and back</li>
+          <li>Tilt head to affected side; instill drops; remain in position 2–5 min</li>
+          <li>Cotton plug may be placed loosely (do NOT pack)</li>
+          <li>Report worsening pain, discharge, decreased hearing</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== PRACTICE QUIZ ===== -->
+<div id="tab-quiz" class="tab-panel">
+  <div class="section-title">
+    <div class="icon" style="background:rgba(251,146,60,0.15)">✏️</div>
+    Practice Quiz
+  </div>
+
+  <div id="quiz-score">Score: <strong id="score-display">0 / 0</strong> answered correctly</div>
+
+  <div class="quiz-area" id="quiz-container"></div>
+
+  <button class="btn-reset" onclick="resetQuiz()">🔄 Reset Quiz</button>
+</div>
+
+</main>
+
+<footer>NUR 221 Spring 2026 · Study hard, trust your training · You've got this 💙</footer>
+
+<script>
+function showTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function toggleDrug(header) {
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('.drug-arrow');
+  body.classList.toggle('open');
+  arrow.textContent = body.classList.contains('open') ? '▲' : '▼';
+}
+
+const questions = [
+  {q:"A patient with SLE should be taught to avoid which of the following?", opts:["A. Taking NSAIDs for joint pain","B. Prolonged sun exposure without sunscreen","C. Eating leafy green vegetables","D. Low-impact exercise"], ans:1, exp:"Photosensitivity is a hallmark of SLE; sun exposure can trigger flares. Sunscreen and protective clothing are essential."},
+  {q:"Which isolation precaution is required for a patient with active pulmonary tuberculosis (TB)?", opts:["A. Standard precautions only","B. Contact precautions","C. Droplet precautions","D. Airborne precautions"], ans:3, exp:"TB is an airborne pathogen transmitted via droplet nuclei <5 microns. Requires N95 respirator and negative pressure room."},
+  {q:"A patient is receiving TPN. The bag runs out and no new bag is available. The nurse should:", opts:["A. Stop the infusion and flush the line","B. Infuse 0.9% normal saline at the same rate","C. Infuse 10% dextrose (D10W) at the same rate","D. Leave the line clamped until a new bag arrives"], ans:2, exp:"Abruptly stopping TPN causes hypoglycemia. D10W at the same rate maintains blood glucose while the new bag is prepared."},
+  {q:"What is the correct position for administering ear drops to a 6-year-old child?", opts:["A. Pull pinna up and back","B. Pull pinna down and back","C. Pull pinna straight out","D. No repositioning needed"], ans:1, exp:"For children under 3: down and back. For children over 3 and adults: up and back to straighten the ear canal."},
+  {q:"A patient on warfarin has an INR of 6.5 and is bleeding. What is the priority intervention?", opts:["A. Administer protamine sulfate","B. Administer naloxone","C. Administer vitamin K (phytonadione)","D. Hold the next warfarin dose only"], ans:2, exp:"Vitamin K (phytonadione) is the antidote for warfarin toxicity. For active bleeding with very high INR, FFP may also be given for faster reversal."},
+  {q:"Which type of wound dressing is most appropriate for a wound with heavy exudate?", opts:["A. Hydrogel","B. Transparent film","C. Alginate","D. Hydrocolloid"], ans:2, exp:"Alginate dressings are highly absorbent and best for heavily draining wounds. Transparent film is for minimal/no exudate only."},
+  {q:"A nurse is caring for a patient with C. difficile. Which hand hygiene method is most effective?", opts:["A. Alcohol-based hand sanitizer for 20 seconds","B. Soap and water for 20 seconds","C. Either soap or alcohol sanitizer","D. Gloves alone are sufficient"], ans:1, exp:"Alcohol-based sanitizers do NOT kill C. diff spores. Soap and water mechanical friction is required to physically remove the spores."},
+  {q:"What is the FIRST sign of opioid toxicity the nurse should assess for?", opts:["A. Hypotension","B. Nausea and vomiting","C. Constipation","D. Respiratory depression"], ans:3, exp:"Respiratory depression (rate <12 breaths/min) is the most dangerous adverse effect and the priority assessment in opioid toxicity. Pinpoint pupils and decreased LOC also occur."},
+  {q:"A patient is scheduled to receive alendronate (Fosamax) for osteoporosis. Which teaching is most important?", opts:["A. Take with a full meal to prevent GI upset","B. Remain upright for 30 minutes after taking","C. Take at bedtime for best absorption","D. It is safe to crush and mix with juice"], ans:1, exp:"Bisphosphonates must be taken on an empty stomach with 8oz of water, and the patient must remain upright for 30 minutes to prevent esophageal irritation and erosion."},
+  {q:"Which lab value is used to monitor heparin therapy?", opts:["A. PT/INR","B. aPTT","C. Anti-Xa level only","D. Platelet count only"], ans:1, exp:"aPTT (activated partial thromboplastin time) monitors heparin therapy. Therapeutic goal is 1.5–2.5x the normal control value. PT/INR monitors warfarin."},
+  {q:"A patient on peritoneal dialysis has cloudy drainage from the catheter. The nurse's priority action is:", opts:["A. Irrigate the catheter with sterile saline","B. Reposition the patient and reassess drainage","C. Notify the provider — this indicates peritonitis","D. Encourage increased fluid intake"], ans:2, exp:"Cloudy effluent in peritoneal dialysis is the hallmark sign of peritonitis. The nurse must notify the provider immediately and obtain a specimen for culture."},
+  {q:"When using passive range of motion (PROM) with a patient, what is the primary goal?", opts:["A. Strengthen muscles","B. Increase cardiovascular endurance","C. Prevent contractures and maintain joint flexibility","D. Promote active participation in ADLs"], ans:2, exp:"PROM prevents contractures and maintains joint mobility, but does NOT strengthen muscles. Only active ROM builds muscle strength."},
+  {q:"Which of the following diseases requires droplet precautions?", opts:["A. Tuberculosis","B. MRSA wound infection","C. Influenza","D. Varicella (chickenpox)"], ans:2, exp:"Influenza is spread by respiratory droplets >5 microns, requiring droplet precautions (surgical mask). TB and varicella require airborne precautions; MRSA requires contact precautions."},
+  {q:"A patient taking iron supplements should be taught to take iron with which substance to improve absorption?", opts:["A. Milk","B. Antacids","C. Orange juice (Vitamin C)","D. Coffee"], ans:2, exp:"Vitamin C (ascorbic acid) enhances iron absorption significantly. Milk, antacids, and coffee all decrease iron absorption."},
+  {q:"A patient on hemodialysis arrives at the unit. The nurse assesses the AV fistula. Which finding is EXPECTED and normal?", opts:["A. Absence of bruit or thrill","B. Swelling and redness at the site","C. A palpable thrill and audible bruit","D. Hard, non-compressible vessel"], ans:2, exp:"A palpable thrill (vibration) and audible bruit (swooshing sound) confirm that the AV fistula is patent and functioning. Absence of these findings suggests clotting and requires immediate action."},
+  {q:"The nurse is caring for a patient with peripheral neuropathy from diabetes. Which intervention is most important for safety?", opts:["A. Encourage the patient to use a heating pad for comfort","B. Inspect feet daily and wear protective footwear","C. Limit activity to prevent falls","D. Encourage barefoot walking to assess sensation"], ans:1, exp:"Due to decreased sensation, patients with diabetic peripheral neuropathy cannot feel heat or injury. Daily foot inspections and protective footwear prevent undetected ulcers and complications. Heating pads are contraindicated."},
+  {q:"Which of the following describes mechanical debridement of a wound?", opts:["A. Enzymatic cream applied to dissolve necrotic tissue","B. Wet-to-dry dressing changes that remove necrotic tissue mechanically","C. Sharp surgical excision of dead tissue","D. Autolytic breakdown of tissue under an occlusive dressing"], ans:1, exp:"Wet-to-dry dressings are the classic mechanical debridement method — gauze is moistened, placed in the wound, and when removed dry it mechanically pulls off necrotic tissue."},
+  {q:"Under the Nurse Practice Act, which task can an RN legally delegate to a UAP (unlicensed assistive personnel)?", opts:["A. Completing a physical assessment","B. Patient education about a new diagnosis","C. Assisting a stable patient with ambulation","D. Evaluating the effectiveness of a pain intervention"], ans:2, exp:"RNs can delegate stable, routine tasks like ambulation assistance. Assessment, teaching, evaluation, and care planning cannot be delegated — these require professional nursing judgment."},
+  {q:"A patient with sleep apnea refuses CPAP therapy due to discomfort. What is the most important patient teaching?", opts:["A. Sleep apnea is a minor inconvenience and rarely dangerous","B. CPAP is optional if symptoms are mild","C. Untreated sleep apnea significantly increases risk for hypertension, cardiac arrhythmias, and stroke","D. Sedative medications at bedtime are an effective alternative"], ans:2, exp:"Untreated sleep apnea causes chronic hypoxemia and hypercapnia, leading to serious cardiovascular complications. Patients must understand these risks. Sedatives are contraindicated as they worsen apnea."},
+  {q:"When teaching a patient about benzodiazepines (GABAergic drugs), which instruction is most critical?", opts:["A. You can safely stop this medication when you feel better","B. Avoid abrupt discontinuation — taper the dose under medical supervision","C. These medications are safe to take with alcohol in small amounts","D. Benzodiazepines can be taken as needed for long-term insomnia safely"], ans:1, exp:"Abrupt discontinuation of benzodiazepines can cause life-threatening withdrawal seizures and delirium. Doses must always be tapered. Alcohol and benzos together increase risk of fatal respiratory depression."},
+];
+
+let answered = 0, correct = 0;
+let userAnswers = new Array(questions.length).fill(null);
+
+function buildQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  answered = 0; correct = 0;
+  updateScore();
+  questions.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.id = 'qcard-' + i;
+    card.innerHTML = `
+      <div class="quiz-q"><span class="qnum">Q${i+1}.</span>${q.q}</div>
+      <div class="quiz-options">
+        ${q.opts.map((o, j) => `<button class="quiz-opt" onclick="checkAnswer(${i}, ${j})">${o}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="fb-${i}"></div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function checkAnswer(qi, selected) {
+  if (userAnswers[qi] !== null) return;
+  userAnswers[qi] = selected;
+  answered++;
+  const q = questions[qi];
+  const card = document.getElementById('qcard-' + qi);
+  const fb = document.getElementById('fb-' + qi);
+  const btns = card.querySelectorAll('.quiz-opt');
+  btns.forEach(b => b.disabled = true);
+  btns[q.ans].classList.add('correct-ans');
+  if (selected === q.ans) {
+    correct++;
+    fb.textContent = '✓ Correct! ' + q.exp;
+    fb.className = 'quiz-feedback show-correct';
+  } else {
+    btns[selected].classList.add('wrong-ans');
+    fb.textContent = '✗ ' + q.exp;
+    fb.className = 'quiz-feedback show-wrong';
+  }
+  updateScore();
+}
+
+function updateScore() {
+  document.getElementById('score-display').textContent = correct + ' / ' + answered;
+}
+
+function resetQuiz() {
+  userAnswers = new Array(questions.length).fill(null);
+  buildQuiz();
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
